@@ -1,6 +1,8 @@
 **모든 Request는 contentType="application/x-www-form-urlencoded"입니다**
 **Version : v1**
 
+***
+
 ### 로그인 API
 [POST] /user/login
 * @param  $id 로그인 ID
