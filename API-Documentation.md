@@ -1,4 +1,5 @@
 **모든 Request는 contentType="application/x-www-form-urlencoded"입니다**
+**Version : v1**
 
 ### 로그인 API
 [POST] /user/login
@@ -46,3 +47,17 @@
 * @return mobile_intro 후원 기관 소개 (모바일용)
 * @return mobile_thumbnail 후원 기관 리스트 썸네일 (모바일용)
 * @return mobile_image 후원 기관 이미지 (모바일용)
+
+### 후원 기관 세부 내역
+* @param  [Integer] $company_id 후원 기관 id
+* @return [JSON] getListOfCompany()의 return 형식과 같음
+
+### 공지사항 받아오기
+* @return [JSON] 제목, 내용, 등록일
+
+### 자주하는 질문 받아오기
+* @return [JSON] 제목, 내용, 등록일
+
+### 인증 번호 발송 API
+* @param [Integer] phone_num 핸드폰 번호
+* @return [JSON] 인증 번호
