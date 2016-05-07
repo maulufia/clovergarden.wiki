@@ -1,3 +1,5 @@
+## BASE URI : http://api.clovergarden.co.kr
+
 **모든 Request는 contentType="application/x-www-form-urlencoded"입니다**  
 **Version : v1**
 
