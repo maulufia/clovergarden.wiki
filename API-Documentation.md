@@ -60,6 +60,15 @@
 | **@param** | api_token  | USER TOKEN |
 | **@return** | JSON  | 유저 이름, 소속 기업, 썸네일(URL), 총 후원 금액 |
 
+### 프로필 사진 업로드
+[POST] /user/profile/upload
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN |
+| **@param** | upload_pic  | 업로드할 사진 (form data) |
+| **@return** | JSON  | 유저 이름, 소속 기업, 썸네일(URL), 총 후원 금액 |
+
 ### 내 후원 내역 불러오기
 [GET] /user/support
 
