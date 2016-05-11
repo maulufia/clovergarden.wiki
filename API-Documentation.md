@@ -49,6 +49,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN |
 | **@return** | JSON  | user information |
 
 ### 내 정보 불러오기
@@ -56,6 +57,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN |
 | **@return** | JSON  | 유저 이름, 소속 기업, 썸네일(URL), 총 후원 금액 |
 
 ### 내 후원 내역 불러오기
@@ -63,6 +65,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN |
 | **@return** | JSON  | otype 후원 형태 |
 | **@return** | JSON  | clover_seq 후원 기관 코드 (id 아님) |
 | **@return** | JSON  | price 후원 금액 |
