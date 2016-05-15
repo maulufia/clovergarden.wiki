@@ -136,7 +136,7 @@
 | :-- | :-- | --- |
 | **@param** | api_token  | USER TOKEN |
 | **@param** | only_report  | 보고서만 받아오기 (0: false, 1: true) |
-| **@return** | JSON  | 게시물 리스트 |
+| **@return** | JSON  | 게시물 리스트 + 댓글 수 |
 
 ### 타임라인 게시물 세부 내용
 **댓글 수도 가져와야 할듯. 수정예정**
