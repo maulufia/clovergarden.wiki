@@ -4,6 +4,7 @@
 **Version : v1**
 
 ***
+## 계정 관련
 
 ### 로그인 API
 [POST] /user/login
@@ -70,7 +71,7 @@
 | **@return** | JSON  | 성공 시 success 반환 |
 
 ### 내 후원 내역 불러오기
-[GET] /user/support
+[GET] /user/me/support
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
@@ -80,6 +81,17 @@
 | **@return** | JSON  | price 후원 금액 |
 | **@return** | JSON  | 이하 생략 |
 
+### 후원 기관 변경
+[POST] /user/me/support/change
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token | USER TOKEN |
+| **@param** | clover_codes | 후원 변경 코드. ','로 구분 |
+| **@param** | clover_prices | 후원 변경 금액. ','로 구분 |
+| **@return** | JSON  | 성공 메시지 |
+
+## 후원기관 관련
 ### 후원 기관 목록 불러옴
 [GET] /company/list
 
@@ -100,6 +112,7 @@
 | **@param** | company_id | 후원 기관 id |
 | **@return** | JSON  | 후원 기관 불러오기의 리턴형식과 같음 |
 
+## 클로버가든 게시판
 ### 공지사항 받아오기
 [GET] /board/notice
 
@@ -114,6 +127,99 @@
 | :-- | :-- | --- |
 | **@return** | JSON  | 제목, 내용, 등록일 |
 
+## 타임라인
+### 타임라인 받아오기 (개별 사용자)
+**protected-urgency, public-urgency 순. 일반과 보고서는 날짜순으로 정렬**
+[GET] /timeline/list
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN |
+| **@param** | only_report  | 보고서만 받아오기 (0: false, 1: true) |
+| **@return** | JSON  | 게시물 리스트 |
+
+### 타임라인 게시물 세부 내용
+**댓글 수도 가져와야 할듯. 수정예정**
+[GET] /timeline/{$board_id}
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | board_id  | 게시물 ID |
+| **@return** | JSON  | 게시물 상세 |
+
+### 타임라인 글쓰기
+[POST] /timeline/write
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN(기관담당자만) |
+| **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
+| **@param** | text | 게시물 텍스트 (제목 아님) |
+| **@param** | image | 이미지 파일 |
+| **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
+| **@return** | JSON  | 성공 메시지 |
+
+### 타임라인 수정
+[POST] /timeline/modify/{$board_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN(기관담당자만) |
+| **@param** | board_id  | 게시물 ID |
+| **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
+| **@param** | text | 게시물 텍스트 (제목 아님) |
+| **@param** | image | 이미지 파일 |
+| **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
+| **@return** | JSON  | 성공 메시지 |
+
+### 타임라인 삭제
+[POST] /timeline/modify/{$board_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token  | USER TOKEN(기관담당자만 - 글쓴이만 삭제됨) |
+| **@param** | board_id  | 게시물 ID |
+| **@return** | JSON  | 성공 메시지 |
+
+### 타임라인 좋아요
+[POST] /timeline/like/{$board_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token | USER TOKEN |
+| **@param** | board_id | 게시물 ID |
+| **@return** | JSON | 성공 메시지 |
+
+### 타임라인 댓글 불러오기
+[GET] /timeline/comment/{$board_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | board_id | 게시물 ID |
+| **@return** | JSON | 댓글 리스트 (+ properties) |
+
+### 타임라인 댓글 글쓰기
+[POST] /timeline/comment/write
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token | USER TOKEN |
+| **@param** | board_id | 게시물 ID |
+| **@param** | text | 게시물 텍스트 (제목 아님) |
+| **@return** | JSON | 성공 메시지 |
+
+### 타임라인 댓글 수정
+[POST] /timeline/comment/modify/{comment_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token | USER TOKEN (글쓴이만 가능) |
+| **@param** | comment_id | 댓글 ID |
+| **@param** | text | 게시물 텍스트 (제목 아님) |
+| **@return** | JSON | 성공 메시지 |
+
+### 타임라인 댓글 삭제
+[POST] /timeline/comment/delete/{comment_id}
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | api_token | USER TOKEN (글쓴이만 가능) |
+| **@param** | comment_id | 댓글 ID |
+| **@return** | JSON | 성공 메시지 |
+
+## 기타
 ### 인증 번호 발송 API
 **실제 문자 발송되니 테스트는 적당히!**  
 [GET] /sms/auth
