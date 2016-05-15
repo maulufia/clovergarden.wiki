@@ -149,6 +149,7 @@
 
 ### 타임라인 글쓰기
 [POST] /timeline/write
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token  | USER TOKEN(기관담당자만) |
@@ -160,6 +161,7 @@
 
 ### 타임라인 수정
 [POST] /timeline/modify/{$board_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token  | USER TOKEN(기관담당자만) |
@@ -172,6 +174,7 @@
 
 ### 타임라인 삭제
 [POST] /timeline/modify/{$board_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token  | USER TOKEN(기관담당자만 - 글쓴이만 삭제됨) |
@@ -180,6 +183,7 @@
 
 ### 타임라인 좋아요
 [POST] /timeline/like/{$board_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token | USER TOKEN |
@@ -188,6 +192,7 @@
 
 ### 타임라인 댓글 불러오기
 [GET] /timeline/comment/{$board_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | board_id | 게시물 ID |
@@ -195,6 +200,7 @@
 
 ### 타임라인 댓글 글쓰기
 [POST] /timeline/comment/write
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token | USER TOKEN |
@@ -204,6 +210,7 @@
 
 ### 타임라인 댓글 수정
 [POST] /timeline/comment/modify/{comment_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token | USER TOKEN (글쓴이만 가능) |
@@ -213,6 +220,7 @@
 
 ### 타임라인 댓글 삭제
 [POST] /timeline/comment/delete/{comment_id}
+
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | api_token | USER TOKEN (글쓴이만 가능) |
