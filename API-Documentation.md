@@ -15,6 +15,17 @@
 | **@param** | passwd | 패스워드 |
 | **@return** | JSON  | 오류 시 JSON 텍스트, 승인 시 Array('success', token) 반환 |
 
+### 네이버 로그인 API
+**네이버 API에서 받은 access_token을 이용하여 클로버가든 로그인 기능을 수행한다.**  
+**토큰은 rfc3389를 따르므로 그에 맞는 인코딩이 필요**  
+[POST] /user/login/naver
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | token | 네이버 access_token |
+| **@param** | phone | 핸드폰 번호(필요 시) |
+| **@return** | JSON  | 성공 시 성공 텍스트, 로그인이 아니라 가입이 필요한 경우 핸드폰 번호를 필요로 한다. 이때는 'error':'need_phone_num'을 반환한다. |
+
 ### 회원가입
 [POST] /user/signup
 
