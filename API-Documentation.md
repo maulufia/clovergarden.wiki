@@ -37,6 +37,14 @@
 | **@param** | phone | 핸드폰 번호 |
 | **@return** | JSON  | 성공 메시지(join_success), 회원 id (database id) |
 
+### 아이디 중복확인
+[POST] /user/check/id
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@param** | id | 로그인 ID (이메일) |
+| **@return** | JSON  | 중복 시 is_duplicate 키 값이 true, 아닐 시 false |
+
 ### 아이디 찾기
 [POST] /user/findId
 
