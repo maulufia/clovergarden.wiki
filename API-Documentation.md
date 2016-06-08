@@ -32,6 +32,7 @@
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@param** | id | 로그인 ID (이메일) |
+| **@param** | name | 이름 |
 | **@param** | passwd | 패스워드 |
 | **@param** | phone | 핸드폰 번호 |
 | **@return** | JSON  | 성공 메시지(join_success), 회원 id (database id) |
