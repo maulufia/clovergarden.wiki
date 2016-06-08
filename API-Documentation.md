@@ -8,6 +8,7 @@
 1. 로그인이 필요한 모든 API에서 기존에 api_token을 body parameter로 보내는 것을 헤더 요청으로 변경하였습니다. 헤더에서 '_'(언더라인)이 허용되지 않으므로 api_token이 아닌 **api-token**을 사용합니다.
 2. 아이디 중복 확인 API 추가
 3. 타임라인 (개별사용자) URL를 /timeline/list에서 /user/me/timeline으로 변경
+4. 타임라인 (전체) API 추가
 
 ***
 ## 계정 관련
@@ -162,6 +163,14 @@
 | :-- | :-- | --- |
 | **@header** | api-token  | USER TOKEN |
 | **@param** | only_report  | 보고서만 받아오기 (0: false, 1: true) |
+| **@return** | JSON  | 게시물 리스트 + 댓글 수 |
+
+### 타임라인 받아오기 (전체)
+**public 게시물만 받아옴 (당연히 보고서는 받아오지 않음. urgency, normal 순)**  
+[GET] /timeline/all
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
 | **@return** | JSON  | 게시물 리스트 + 댓글 수 |
 
 ### 타임라인 게시물 세부 내용
