@@ -11,6 +11,7 @@
 4. 타임라인 (전체) API 추가
 5. 네이버 로그인시 전화번호 반드시 추가하는것으로 수정
 6. 타임라인 (특정 후원기관) API 추가
+7. 타임라인에서 보고서만 받는 (only_report) 파라미터를 optional로 수정
 
 ***
 ## 계정 관련
@@ -164,7 +165,7 @@
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
 | **@header** | api-token  | USER TOKEN |
-| **@param** | only_report  | 보고서만 받아오기 (0: false, 1: true) |
+| **@param** | *(Optional)* only_report  | 보고서만 받아오기 (0: false, 1: true) |
 | **@return** | JSON  | 게시물 리스트 + 댓글 수 |
 
 ### 타임라인 받아오기 (전체)
