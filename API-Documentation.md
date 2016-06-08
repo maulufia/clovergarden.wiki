@@ -4,6 +4,11 @@
 **Version : v1**
 
 ***
+### 2016/06/08 수정
+1. 로그인이 필요한 모든 API에서 기존에 api_token을 body parameter로 보내는 것을 헤더 요청으로 변경하였습니다. 헤더에서 '_'(언더라인)이 허용되지 않으므로 api_token이 아닌 **api-token**을 사용합니다.
+2. 아이디 중복 확인 API 추가
+
+***
 ## 계정 관련
 
 ### 로그인 API
@@ -70,7 +75,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN |
+| **@header** | api-token  | USER TOKEN |
 | **@return** | JSON  | user information |
 
 ### 내 정보 불러오기
@@ -78,7 +83,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN |
+| **@header** | api-token  | USER TOKEN |
 | **@return** | JSON  | 유저 이름, 소속 기업, 썸네일(URL), 총 후원 금액 |
 
 ### 프로필 사진 업로드
@@ -86,7 +91,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN |
+| **@header** | api-token  | USER TOKEN |
 | **@param** | upload_pic  | 업로드할 사진 (form data) |
 | **@return** | JSON  | 성공 시 success 반환 |
 
@@ -95,7 +100,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN |
+| **@header** | api-token  | USER TOKEN |
 | **@return** | JSON  | otype 후원 형태 |
 | **@return** | JSON  | clover_seq 후원 기관 코드 (id 아님) |
 | **@return** | JSON  | price 후원 금액 |
@@ -106,7 +111,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token | USER TOKEN |
+| **@header** | api-token | USER TOKEN |
 | **@param** | clover_codes | 후원 변경 코드. ','로 구분 |
 | **@param** | clover_prices | 후원 변경 금액. ','로 구분 |
 | **@return** | JSON  | 성공 메시지 |
@@ -149,17 +154,17 @@
 
 ## 타임라인
 ### 타임라인 받아오기 (개별 사용자)
-**protected-urgency, public-urgency 순. 일반과 보고서는 날짜순으로 정렬**
+**protected-urgency, public-urgency 순. 일반과 보고서는 날짜순으로 정렬**  
 [GET] /timeline/list
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN |
+| **@header** | api-token  | USER TOKEN |
 | **@param** | only_report  | 보고서만 받아오기 (0: false, 1: true) |
 | **@return** | JSON  | 게시물 리스트 + 댓글 수 |
 
 ### 타임라인 게시물 세부 내용
-**댓글 수도 가져와야 할듯. 수정예정**
+**댓글 수도 가져와야 할듯. 수정예정**  
 [GET] /timeline/{$board_id}
 
 | 구분 | 파라미터 or 타입 | 설명 |
@@ -172,7 +177,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN(기관담당자만) |
+| **@header** | api-token  | USER TOKEN(기관담당자만) |
 | **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
 | **@param** | image | 이미지 파일 |
@@ -184,7 +189,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token  | USER TOKEN(기관담당자만) |
+| **@header** | api-token  | USER TOKEN(기관담당자만) |
 | **@param** | board_id  | 게시물 ID |
 | **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
@@ -223,7 +228,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token | USER TOKEN |
+| **@header** | api-token | USER TOKEN |
 | **@param** | board_id | 게시물 ID |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
 | **@return** | JSON | 성공 메시지 |
@@ -233,7 +238,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token | USER TOKEN (글쓴이만 가능) |
+| **@header** | api-token | USER TOKEN (글쓴이만 가능) |
 | **@param** | comment_id | 댓글 ID |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
 | **@return** | JSON | 성공 메시지 |
@@ -243,7 +248,7 @@
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
-| **@param** | api_token | USER TOKEN (글쓴이만 가능) |
+| **@header** | api-token | USER TOKEN (글쓴이만 가능) |
 | **@param** | comment_id | 댓글 ID |
 | **@return** | JSON | 성공 메시지 |
 
