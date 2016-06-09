@@ -122,7 +122,7 @@
 | **@return** | JSON  | 성공 메시지 |
 
 ## 후원기관 관련
-### 후원 기관 목록 불러옴
+### 후원 기관 목록 불러오기
 [GET] /company/list
 
 | 구분 | 파라미터 or 타입 | 설명 |
@@ -133,6 +133,13 @@
 | **@return** | JSON  | mobile_intro 후원 기관 소개 (모바일용) |
 | **@return** | JSON  | mobile_thumbnail 후원 기관 리스트 썸네일 (모바일용) |
 | **@return** | JSON  | mobile_image 후원 기관 이미지 (모바일용) |
+
+### 내 후원 기관 목록 불러오기
+[GET] /user/me/companies
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@return** | JSON  | 후원 기관 목록 불러오기와 같음 |
 
 ### 후원 기관 세부 내역
 [GET] /company/{company_id}
