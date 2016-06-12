@@ -40,7 +40,7 @@
 | :-- | :-- | --- |
 | **@param** | token | 네이버 access_token |
 | **@param** | phone | 핸드폰 번호 |
-| **@return** | JSON  | 성공 시 성공 텍스트, 로그인이 아니라 가입이 필요한 경우 핸드폰 번호를 필요로 한다. 이때는 'error':'need_phone_num'을 반환한다. |
+| **@return** | JSON  | 성공 시 성공 텍스트와 애플리케이션에 사용할 api-token을 반환한다. 로그인이 아니라 가입이 필요한 경우 핸드폰 번호를 필요로 한다. 이때는 'error':'need_phone_num'을 반환한다. |
 
 ### 회원가입
 [POST] /user/signup
