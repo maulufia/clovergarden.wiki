@@ -1,5 +1,11 @@
 ## BASE URI : http://api.clovergarden.co.kr/v1
 
+***
+### Prefix URIs
+1. 보고서 - http://clovergarden.co.kr/imgs/up_file/clover/{파일명}
+
+***
+
 **모든 Request는 contentType="application/x-www-form-urlencoded"입니다**  
 **Version : v1**
 
