@@ -3,6 +3,7 @@
 ***
 ### Prefix URIs
 1. 보고서 - http://clovergarden.co.kr/imgs/up_file/clover/{파일명}
+2. 프로필 이미지 (수정되지 않은 경우) - http://clovergarden.co.kr/imgs/up_file/member/{파일명}
 
 ***
 
