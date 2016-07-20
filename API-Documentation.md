@@ -140,6 +140,14 @@
 | **@param** | clover_prices | 후원 변경 금액. ','로 구분 |
 | **@return** | JSON  | 성공 메시지 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | price_not_matching | 기존 후원 전체 금액과 변경하려는 후원 전체 금액이 동일하지 않을 때 |
+| **error** | duplicated_clover_code | 후원 변경 기관에 2개 이상 중복 신청된 기관이 있을 때 |
+| **success** | success_change_clover | 변경 신청 성공 시 |
+
 ## 후원기관 관련
 ### 후원 기관 목록 불러오기
 [GET] /company/list
