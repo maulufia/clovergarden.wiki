@@ -295,6 +295,13 @@
 | **@param** | board_id | 게시물 ID |
 | **@return** | JSON | 성공 메시지 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **success** | success_like_board | 좋아요 시 |
+| **success** | success_dislike_board | 좋아요 취소 시 |
+
 ### 타임라인 댓글 불러오기
 [GET] /timeline/comment/{$board_id}
 
