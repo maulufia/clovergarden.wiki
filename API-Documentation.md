@@ -49,6 +49,16 @@
 | **@param** | passwd | 패스워드 |
 | **@return** | JSON  | 오류 시 JSON 텍스트, 승인 시 Array('success', token) 반환 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | is_seceded_member | 탈퇴한 회원 |
+| **error** | is_not_accepted_yet | 승인되지 않은 회원 (기업회원) |
+| **error** | invalid_credentials | 잘못된 아이디 혹은 비밀번호 |
+| **success** | login_success | 로그인 성공 시 |
+| **success** | token | 애플리케이션에 쓰일 api-token |
+
 ### 네이버 로그인 API
 **네이버 API에서 받은 access_token을 이용하여 클로버가든 로그인 기능을 수행한다.**  
 **토큰은 rfc3389를 따르므로 그에 맞는 인코딩이 필요**  
