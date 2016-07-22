@@ -98,6 +98,13 @@
 | **@param** | phone | 핸드폰 번호 |
 | **@return** | JSON  | 아이디 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | failed_to_find_id | 아이디 찾기 실패 |
+| **id** | 아이디 | 성공 시 아이디 반환 |
+
 ### 비밀번호 찾기
 [POST] /user/findPw
 
