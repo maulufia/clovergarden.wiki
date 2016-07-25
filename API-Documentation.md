@@ -11,6 +11,9 @@
 **Version : v1**
 
 ***
+### 2016/07/25 수정
+1. 로그인 API에서 기관담당자일 시 true 반환하는 isCompanySup 키 추가
+
 ### 2016/07/20 수정
 1. 좋아요 API를 토글링 API로 변경
 2. 게시물을 '좋아요'한 여부를 'isIlike'로 반환 (isIlike가 'y'인 경우가 자신이 좋아하는 게시물)
@@ -58,6 +61,7 @@
 | **error** | invalid_credentials | 잘못된 아이디 혹은 비밀번호 |
 | **success** | login_success | 로그인 성공 시 |
 | **success** | token | 애플리케이션에 쓰일 api-token |
+| **success** | isCompanySup | 기관담당자일 시 true 반환 |
 
 ### 네이버 로그인 API
 **네이버 API에서 받은 access_token을 이용하여 클로버가든 로그인 기능을 수행한다.**  
