@@ -353,6 +353,13 @@
 | **@param** | comment_id | 댓글 ID |
 | **@return** | JSON | 성공 메시지 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | delete_comment_failed | 댓글 삭제 실패 |
+| **success** | delete_comment_success | 댓글 삭제 성공 |
+
 ## 기타
 ### 인증 번호 발송 API
 **실제 문자 발송되니 테스트는 적당히!**  
