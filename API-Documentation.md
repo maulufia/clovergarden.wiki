@@ -292,7 +292,7 @@
 | **@return** | JSON  | 성공 메시지 |
 
 ### 타임라인 삭제
-[POST] /timeline/modify/{$board_id}
+[POST] /timeline/delete/{$board_id}
 
 | 구분 | 파라미터 or 타입 | 설명 |
 | :-- | :-- | --- |
