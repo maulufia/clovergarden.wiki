@@ -379,6 +379,8 @@
 
 **[company_id]** 값에는 기관의 id(seq)가 들어옵니다.
 
+_주의! 상기 URL 요청또한 Custom Header가 필요합니다. 로그인을 위해서 api-token키를 token으로 지정하여 주세요._
+
 ### 리턴
 상기 웹은 결제에 성공하면 clovergardenapp:// 이라는 APP URL Scheme을 호출합니다. 따라서 적용되는 스마트폰 애플리케이션에서 clovergardenapp이라는 URL Scheme이 호출되면 다시 앱 메인으로 돌아가도록 하시면 됩니다.  
 **예)iOS**
