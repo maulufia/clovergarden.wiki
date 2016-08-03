@@ -369,3 +369,31 @@
 | :-- | :-- | --- |
 | **@param** | phone_num | 핸드폰 번호 |
 | **@return** | JSON  | 인증번호 |
+
+***
+## 결제
+결제 시스템은 API서버가 아닌 클로버가든 웹서버에 해당됩니다. 즉, 직접 웹페이지를 호출하는 형태로 구성이 됩니다.  
+안드로이드 혹은 iOS 웹뷰에서 호출되어야 하는 URL은 다음과 같습니다.  
+**일시 후원** http://clovergarden.co.kr/agspay/AGSMobile_start_temp?seq=[company_id]  
+**정기 후원** http://clovergarden.co.kr/agspay/AGSMobile_start_resv?seq=[company_id]  
+
+**[company_id]** 값에는 기관의 id(seq)가 들어옵니다.
+
+### 리턴
+상기 웹은 결제에 성공하면 clovergardenapp:// 이라는 APP URL Scheme을 호출합니다. 따라서 적용되는 스마트폰 애플리케이션에서 clovergardenapp이라는 URL Scheme이 호출되면 다시 앱 메인으로 돌아가도록 하시면 됩니다.  
+**예)iOS**
+
+    // webView에서 request가 존재할 때 호출되는 delegate
+    - (BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:  (UIWebViewNavigationType)navigationType  
+    {  
+        NSURL *url = request.URL;  
+        if ([url.scheme isEqualToString:@"http"]) {  
+            return YES;  
+        } else if ([url.scheme isEqualToString:@"clovergardenapp"]) { // URL Scheme이 clovergardenapp일 때  
+            [self backToMain:self]; // 컨트롤러 종료 후 메인 컨트롤러로 돌아옴
+          
+            return NO;  
+        }  
+     
+        return YES;  
+    } 
