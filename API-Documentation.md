@@ -11,6 +11,9 @@
 **Version : v1**
 
 ***
+### 2016/08/14 수정
+1. 회원가입 시 핸드폰 중복 에러 처리
+
 ### 2016/08/06 수정
 1. 타임라인 목록 데이터에 clover_id 데이터 추가 - 긴급후원 시에 사용
 
@@ -93,6 +96,13 @@
 | **@param** | passwd | 패스워드 |
 | **@param** | phone | 핸드폰 번호 |
 | **@return** | JSON  | 성공 메시지(join_success), 회원 id (database id) |
+
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | duplicated_phone_number | 핸드폰 번호 중복 |
+| **success** | join_success | 회원 가입 성공 |
 
 ### 아이디 중복확인
 [POST] /user/check/id
