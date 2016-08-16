@@ -11,6 +11,10 @@
 **Version : v1**
 
 ***
+### 2016/08/16 수정
+1. 기관 상세에 이미지 3개로 데이터베이스 및 API 수정
+2. 타임라인 글에 이미지 3개로 데이터베이스 및 API 수정
+
 ### 2016/08/14 수정
 1. 회원가입 시 핸드폰 중복 에러 처리
 
@@ -204,7 +208,9 @@
 | **@return** | JSON  | subject 후원 기관 명 |
 | **@return** | JSON  | mobile_intro 후원 기관 소개 (모바일용) |
 | **@return** | JSON  | mobile_thumbnail 후원 기관 리스트 썸네일 (모바일용) |
-| **@return** | JSON  | mobile_image 후원 기관 이미지 (모바일용) |
+| **@return** | JSON  | mobile_image1 후원 기관 이미지 (상세 페이지 최상단 이미지) |
+| **@return** | JSON  | mobile_image2 후원 기관 이미지 (이미지2) |
+| **@return** | JSON  | mobile_image3 후원 기관 이미지 (이미지3) |
 
 ### 내 후원 기관 목록 불러오기
 [GET] /user/me/companies
@@ -290,7 +296,9 @@
 | **@header** | api-token  | USER TOKEN(기관담당자만) |
 | **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
-| **@param** | image | 이미지 파일 |
+| **@param** | image1 | 이미지 파일 (썸네일) |
+| **@param** | image2 | 이미지 파일 2 |
+| **@param** | image3 | 이미지 파일 3 |
 | **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
 | **@return** | JSON  | 성공 메시지 |
 
@@ -303,7 +311,9 @@
 | **@param** | board_id  | 게시물 ID |
 | **@param** | type | 게시물 타입 (urgency: 긴급 후원, normal: 일반, report: 보고서 // report는 쓰이지 않음) |
 | **@param** | text | 게시물 텍스트 (제목 아님) |
-| **@param** | image | 이미지 파일 |
+| **@param** | image1 | 이미지 파일 (썸네일) |
+| **@param** | image2 | 이미지 파일 2 |
+| **@param** | image3 | 이미지 파일 3 |
 | **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
 | **@return** | JSON  | 성공 메시지 |
 
