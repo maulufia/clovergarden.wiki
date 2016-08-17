@@ -8,6 +8,7 @@
 ***
 
 **모든 Request는 contentType="application/x-www-form-urlencoded"입니다**  
+**파일 업로드 시 제한 업로드 크기는 10MB입니다. 따로 에러 메시지를 출력하지 않으니 클라이언트에서 처리해주셔야 합니다**  
 **Version : v1**
 
 ***
