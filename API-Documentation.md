@@ -7,8 +7,11 @@
 
 ***
 
-**모든 Request는 contentType="application/x-www-form-urlencoded"입니다**  
-**파일 업로드 시 제한 업로드 크기는 10MB입니다. 따로 에러 메시지를 출력하지 않으니 클라이언트에서 처리해주셔야 합니다**  
+* 모든 Request는 contentType="application/x-www-form-urlencoded"입니다 
+* 파일 업로드 시 제한 업로드 크기는 10MB입니다. 따로 에러 메시지를 출력하지 않으니 클라이언트에서 처리해주셔야 합니다 
+* FCM을 사용할 때 안드로이드나 iOS에서 초기 Topic을 news로 지정해주시기 바랍니다.  
+Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-messaging
+ 
 **Version : v1**
 
 ***
