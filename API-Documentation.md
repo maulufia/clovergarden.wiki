@@ -304,6 +304,7 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | image2 | 이미지 파일 2 |
 | **@param** | image3 | 이미지 파일 3 |
 | **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
+| **@param** | due_date | (긴급후원인 경우. 아닌 경우 null을 보내면 됨) 후원 마감일 |
 | **@return** | JSON  | 성공 메시지 |
 
 ### 타임라인 수정
@@ -319,6 +320,7 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | image2 | 이미지 파일 2 |
 | **@param** | image3 | 이미지 파일 3 |
 | **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
+| **@param** | due_date | (긴급후원인 경우. 아닌 경우 null을 보내면 됨) 후원 마감일 |
 | **@return** | JSON  | 성공 메시지 |
 
 ### 타임라인 삭제
