@@ -454,8 +454,8 @@ _주의! 상기 URL 요청또한 Custom Header가 필요합니다. 로그인을 
 
 ***
 ## FAQ / 공지사항
-안드로이드에는 iOS와 달리 직접 URL을 받아서 처리합니다. 처리되는 URL은 다음과 같습니다.  
+안드로이드는 iOS와 달리 직접 URL을 받아서 처리합니다. 처리되는 URL은 다음과 같습니다.  
 **공지사항** http://clovergarden.co.kr/mobile/notice/list/{id}  
 **FAQ** http://clovergarden.co.kr/mobile/faq/list/{id}  
 
-{id}에는 보여줄 게시물의 sequence입니다.
+{id}는 보여줄 게시물의 sequence입니다.
