@@ -307,6 +307,16 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | due_date | (긴급후원인 경우. 아닌 경우 null을 보내면 됨) 후원 마감일. 형식: yyyy-mm-dd |
 | **@return** | JSON  | 성공 메시지 |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | type_should_be_assigned | 타입이 null이나 empty일 때 |
+| **error** | text_will_not_be_empty | 텍스트(내용)가 null이나 empty일 때 |
+| **error** | due_date_should_be_assinged | (긴급후원) 마감일이 null이나 empty일 때 |
+| **error** | limitation_should_be_assinged | 권한이 null이나 empty일 때 |
+| **success** | write_success | 글쓰기 성공 |
+
 ### 타임라인 수정
 [POST] /timeline/modify/{$board_id}
 
@@ -322,6 +332,16 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | limitation | limitation 권한 (public: 전체 공개, protected: 후원자만 공개, private: 비공개) |
 | **@param** | due_date | (긴급후원인 경우. 아닌 경우 null을 보내면 됨) 후원 마감일. 형식: yyyy-mm-dd |
 | **@return** | JSON  | 성공 메시지 |
+
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | type_should_be_assigned | 타입이 null이나 empty일 때 |
+| **error** | text_will_not_be_empty | 텍스트(내용)가 null이나 empty일 때 |
+| **error** | due_date_should_be_assinged | (긴급후원) 마감일이 null이나 empty일 때 |
+| **error** | limitation_should_be_assinged | 권한이 null이나 empty일 때 |
+| **success** | write_success | 글쓰기 성공 |
 
 ### 타임라인 삭제
 [POST] /timeline/delete/{$board_id}
