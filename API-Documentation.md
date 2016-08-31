@@ -466,6 +466,7 @@ FCM 푸시에 관한 내용은 직접 FCM문서( https://firebase.google.com/doc
 필요한 것은 **API KEY**와 **보내질 내용** 2가지입니다.  
 다음의 내용(JSON)으로 HTTP 리퀘스트(POST)를 전송하시면 됩니다.  
 URL: https://fcm.googleapis.com/fcm/send  
+------------------------------------  HEADER  --------------------------------------  
 Content-Type: application/json  
 Authorization: key=AIzaSyAEyaxzaSjR7ViHaphBKxm6R8dVSXQ838s // 클로버가든의 서버키입니다.   
 
