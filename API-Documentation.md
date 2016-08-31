@@ -459,3 +459,22 @@ _주의! 상기 URL 요청또한 Custom Header가 필요합니다. 로그인을 
 **FAQ** http://clovergarden.co.kr/mobile/faq/list/{id}  
 
 {id}는 보여줄 게시물의 sequence입니다.
+
+***
+## FCM 푸시
+FCM 푸시에 관한 내용은 직접 FCM문서( https://firebase.google.com/docs/cloud-messaging/ )를 찾아보셔도 되나, 필요한 부분이 한정적이기에 문서에 따로 정리합니다.  
+필요한 것은 **API KEY**와 **보내질 내용** 2가지입니다.  
+다음의 내용(JSON)으로 HTTP 리퀘스트(POST)를 전송하시면 됩니다.  
+URL: https://fcm.googleapis.com/fcm/send  
+Content-Type: application/json  
+Authorization: key=AIzaSyAEyaxzaSjR7ViHaphBKxm6R8dVSXQ838s // 클로버가든의 서버키입니다.   
+
+    {
+      "to": "/topics/news",
+      "notification": {
+        "body": "This is a Firebase Cloud Messaging Topic Message!",
+       }
+    }
+
+클로버가든 앱에서는 모든 메시지를 **news**라는 토픽에 보내기로 합니다.  
+위의 요청이 성공적으로 완료되면 message_id라는 키를 가진 json 데이터를 반환합니다.
