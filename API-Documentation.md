@@ -15,6 +15,11 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 **Version : v1**
 
 ***
+### 2016/12/10 수정
+1. 조회 가능한 연도 목록 불러오기 추가
+2. 연도별로 후원 내역 조회 추가
+3. 위 내역은 이전에 추가되었으나 문서에만 반영이 안되어 있어 이제 추가함
+
 ### 2016/08/16 수정
 1. 기관 상세에 이미지 3개로 데이터베이스 및 API 수정
 2. 타임라인 글에 이미지 3개로 데이터베이스 및 API 수정
@@ -172,7 +177,7 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | upload_pic  | 업로드할 사진 (form data) |
 | **@return** | JSON  | 성공 시 success 반환 |
 
-### 내 후원 내역 불러오기
+### 내 후원 내역 불러오기 (사용하지 않음)
 [GET] /user/me/support
 
 | 구분 | 파라미터 or 타입 | 설명 |
@@ -182,6 +187,26 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@return** | JSON  | clover_seq 후원 기관 코드 (id 아님) |
 | **@return** | JSON  | price 후원 금액 |
 | **@return** | JSON  | 이하 생략 |
+
+### 내 후원 내역 불러오기 (연도별)
+[GET] /user/me/support/year/{$year}
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@header** | api-token  | USER TOKEN |
+| **@param** | year  | 연도 (형식 : yyyy) |
+| **@return** | JSON  | otype 후원 형태 |
+| **@return** | JSON  | clover_seq 후원 기관 코드 (id 아님) |
+| **@return** | JSON  | price 후원 금액 |
+| **@return** | JSON  | 이하 생략 |
+
+### 조회 가능한 연도 불러오기
+[GET] /user/me/support/getAvailableYears
+
+| 구분 | 파라미터 or 타입 | 설명 |
+| :-- | :-- | --- |
+| **@header** | api-token  | USER TOKEN |
+| **@return** | JSON  | 연도들 |
 
 ### 후원 기관 변경
 [POST] /user/me/support/change
