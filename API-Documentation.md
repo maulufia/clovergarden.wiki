@@ -125,6 +125,13 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 | **@param** | id | 로그인 ID (이메일) |
 | **@return** | JSON  | 중복 시 is_duplicate 키 값이 true, 아닐 시 false |
 
+#### 반환 값
+
+| 키 | 값 | 설명 |
+| :-- | :-- | --- |
+| **error** | wrong_format | 이메일 형식 맞지 않음 |
+| **success** | is_duplicate | true or false |
+
 ### 아이디 찾기
 [POST] /user/findId
 
