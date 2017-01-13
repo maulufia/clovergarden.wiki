@@ -15,6 +15,9 @@ Android 참고 : https://firebase.google.com/docs/cloud-messaging/android/topic-
 **Version : v1**
 
 ***
+### 2016/01/13 수정
+1. 아이디 중복 확인에 아이디(이메일) 형식 검사도 추가됨
+
 ### 2016/12/10 수정
 1. 조회 가능한 연도 목록 불러오기 추가
 2. 연도별로 후원 내역 조회 추가
